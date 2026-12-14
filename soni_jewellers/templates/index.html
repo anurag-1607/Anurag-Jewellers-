@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow reveal">Direct From the Makers · Zero Intermediaries</p>
+    <h1 class="hero-title reveal">
+      Silver shaped by hand,<br />
+      <em>never by compromise.</em>
+    </h1>
+    <p class="hero-lead reveal">
+      {{ contact.brand }} creates sculptural, hand-art silver jewellery directly from the workbench—preserving
+      honest craftsmanship, direct dialogue, and custom artistry from first sketch to final polish.
+    </p>
+    <div class="hero-actions reveal">
+      <a href="{{ url_for('gallery') }}" class="btn btn-primary">Explore the Art Gallery</a>
+      <a href="#connect" class="btn btn-ghost">Start a Conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- Single Flagship Main Design Spotlight -->
+<section class="section spotlight-section" id="featured">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Signature Work</p>
+      <h2 class="section-title">Featured Silver Art</h2>
+    </div>
+
+    <article class="spotlight-card reveal">
+      <div class="spotlight-media">
+        {% if featured.image %}
+          <img src="{{ url_for('static', filename='images/' + featured.image) }}" alt="{{ featured.title }}" />
+        {% else %}
+          <div class="art-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 240 240" class="silver-emblem">
+              <defs>
+                <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F2F4F7" />
+                  <stop offset="50%" stop-color="#8B94A3" />
+                  <stop offset="100%" stop-color="#D6DCE5" />
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="120" r="76" fill="none" stroke="url(#silverGrad)" stroke-width="1.5" opacity="0.85" />
+              <circle cx="120" cy="120" r="56" fill="none" stroke="url(#silverGrad)" stroke-width="0.75" opacity="0.45" />
+              <path d="M74 120 A46 46 0 1 1 166 120" fill="none" stroke="url(#silverGrad)" stroke-width="6" stroke-linecap="round" />
+            </svg>
+            <span class="placeholder-caption">Signature Photograph Slot</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="spotlight-content">
+        <p class="eyebrow">{{ featured.category_label }} · {{ featured.purity }}</p>
+        <h3 class="spotlight-title">{{ featured.title }}</h3>
+        <p class="spotlight-text">{{ featured.tagline }}</p>
+        <p class="spotlight-meta">{{ featured.finish }} · {{ featured.edition }}</p>
+
+        <div class="spotlight-actions">
+          <button
+            type="button"
+            class="btn btn-primary open-piece-modal"
+            data-piece-id="{{ featured.id }}"
+          >
+            View Piece Details
+          </button>
+          <a href="{{ url_for('gallery') }}" class="btn btn-ghost">
+            View All Designs in the Art Gallery &rarr;
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Direct From the Makers / Craft Section -->
+<section class="section craft-section" id="craft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">The Philosophy</p>
+      <h2 class="section-title">Directly From the Hands That Forge It</h2>
+    </div>
+
+    <div class="pillar-grid">
+      <article class="pillar-card reveal">
+        <span class="pillar-num">01</span>
+        <h3>Zero Intermediaries</h3>
+        <p>
+          Every conversation happens directly with the makers. No middlemen, no diluted vision—just
+          transparent craftsmanship, clear timelines, and authentic provenance.
+        </p>
+      </article>
+
+      <article class="pillar-card reveal">
+        <span class="pillar-num">02</span>
+        <h3>Pure Silver Hand Art</h3>
+        <p>
+          Forged, carved, oxidized, and finished by hand. Subtle hammer marks and bevelled edges give
+          every piece a quiet sculptural presence that mass production cannot replicate.
+        </p>
+      </article>
+
+      <article class="pillar-card reveal">
+        <span class="pillar-num">03</span>
+        <h3>Built for Lasting Relationships</h3>
+        <p>
+          Whether exploring a single signature form, curating a cohesive silver showcase, or
+          commissioning custom work, every piece is prepared with gallery-grade attention.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Personalized Designs Section -->
+<section class="section personalized-section" id="personalized">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Bespoke Studio</p>
+      <h2 class="section-title">Personalized Designs, Crafted to Requirement</h2>
+      <p class="section-lead">
+        Beyond our curated archive, we work directly with you to conceptualize and hand-craft
+        original silver pieces tailored to specific aesthetics, proportions, or themes.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <span class="step-tag">Step 01</span>
+        <h3>Share Your Vision</h3>
+        <p>
+          Discuss your concept, inspiration, scale, or collection requirements directly with the makers
+          over a call, message, or studio conversation.
+        </p>
+      </div>
+      <div class="process-step reveal">
+        <span class="step-tag">Step 02</span>
+        <h3>Form & Material Study</h3>
+        <p>
+          We refine proportions, silver textures, oxidation contrast, and ergonomic balance before
+          committing raw sterling silver to the bench.
+        </p>
+      </div>
+      <div class="process-step reveal">
+        <span class="step-tag">Step 03</span>
+        <h3>Hand-Forged Execution</h3>
+        <p>
+          Each piece is shaped, finished, and inspected by hand—delivered with direct maker
+          accountability from start to finish.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Direct Connect Hub -->
+<section class="section connect-section" id="connect">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Direct Outreach</p>
+      <h2 class="section-title">Connect With {{ contact.brand }}</h2>
+      <p class="section-lead">
+        Reach out directly to discuss pieces from the gallery, request private viewings, or begin a
+        personalized silver design.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <span class="contact-label">Phone / Direct Line</span>
+        <a href="tel:{{ contact.phone_href }}" class="contact-value">{{ contact.phone_display }}</a>
+        <div class="contact-actions">
+          <a href="tel:{{ contact.phone_href }}" class="text-link">Call Now</a>
+          <button type="button" class="copy-btn" data-copy="{{ contact.phone_display }}">Copy</button>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <span class="contact-label">Email</span>
+        <a href="mailto:{{ contact.email }}" class="contact-value">{{ contact.email }}</a>
+        <div class="contact-actions">
+          <a href="mailto:{{ contact.email }}" class="text-link">Send Email</a>
+          <button type="button" class="copy-btn" data-copy="{{ contact.email }}">Copy</button>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <span class="contact-label">Instagram</span>
+        <a href="{{ contact.instagram_url }}" target="_blank" rel="noopener" class="contact-value">
+          {{ contact.instagram_handle }}
+        </a>
+        <div class="contact-actions">
+          <a href="{{ contact.instagram_url }}" target="_blank" rel="noopener" class="text-link">Open Profile &rarr;</a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <span class="contact-label">LinkedIn</span>
+        <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener" class="contact-value">
+          {{ contact.linkedin_label }}
+        </a>
+        <div class="contact-actions">
+          <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener" class="text-link">Connect &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

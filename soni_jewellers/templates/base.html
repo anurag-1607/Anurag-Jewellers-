@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ contact.brand }} — Handcrafted Silver Art Jewellery{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Top platinum scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle desktop silver-light cursor glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('home') }}" class="brand-mark">
+        <span class="brand-name">{{ contact.brand }}</span>
+        <span class="brand-sub">Silver Hand Art</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="{{ url_for('home') }}" class="nav-link {% if active_page == 'home' %}is-active{% endif %}">Home</a>
+        <a href="{{ url_for('gallery') }}" class="nav-link {% if active_page == 'gallery' %}is-active{% endif %}">Art Gallery</a>
+        <a href="{{ url_for('home') }}#craft" class="nav-link">The Craft</a>
+        <a href="{{ url_for('home') }}#personalized" class="nav-link">Personalized</a>
+        <a href="{{ url_for('home') }}#connect" class="nav-link nav-cta">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">{{ contact.brand }}</p>
+        <p class="footer-note">{{ contact.location }} · Zero Intermediaries</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('gallery') }}">Art Gallery</a>
+        <a href="{{ url_for('home') }}#personalized">Personalized</a>
+        <a href="{{ url_for('home') }}#connect">Connect</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Piece Detail Modal -->
+  <div class="modal-backdrop" id="pieceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-window">
+      <button class="modal-close" id="modalClose" aria-label="Close detail window">&times;</button>
+
+      <div class="modal-grid">
+        <div class="modal-media" id="modalMedia"></div>
+
+        <div class="modal-body">
+          <p class="eyebrow" id="modalCategory"></p>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-description" id="modalDescription"></p>
+
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Silver Purity</dt>
+              <dd id="modalPurity"></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Surface & Finish</dt>
+              <dd id="modalFinish"></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Proportions</dt>
+              <dd id="modalDimensions"></dd>
+            </div>
+            <div class="spec-row">
+              <dt>Context</dt>
+              <dd id="modalEdition"></dd>
+            </div>
+          </dl>
+
+          <div class="maker-note-box">
+            <span class="maker-note-label">Maker's Note & Personalization</span>
+            <p id="modalMakerNote"></p>
+          </div>
+
+          <div class="modal-actions">
+            <a href="#" id="modalEmailBtn" class="btn btn-primary">Inquire via Email</a>
+            <a href="tel:{{ contact.phone_href }}" class="btn btn-ghost">Call Studio</a>
+            <a href="{{ contact.instagram_url }}" target="_blank" rel="noopener" class="btn btn-ghost">Instagram</a>
+            <a href="{{ contact.linkedin_url }}" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+          </div>
+
+          <div class="modal-nav" id="modalNav">
+            <button type="button" class="modal-nav-btn" id="modalPrev">&larr; Previous Piece</button>
+            <span class="modal-counter" id="modalCounter"></span>
+            <button type="button" class="modal-nav-btn" id="modalNext">Next Piece &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Structured data passed cleanly from Flask to JS -->
+  <script id="site-data" type="application/json">
+    {{ {"pieces": all_pieces, "contact": contact, "imageBase": url_for('static', filename='images/')} | tojson }}
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

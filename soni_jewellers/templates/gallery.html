@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Art Gallery & Designs — {{ contact.brand }}{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+  <div class="container">
+    <a href="{{ url_for('home') }}" class="back-link reveal">&larr; Back to Home</a>
+    <p class="eyebrow reveal">Curated Silver Archive</p>
+    <h1 class="section-title gallery-page-title reveal">Art Gallery & Designs</h1>
+    <p class="section-lead reveal">
+      Select any piece to open its detailed studio sheet—including silver finish, proportions,
+      maker notes, and direct inquiry options.
+    </p>
+
+    <!-- Category Filter Pills -->
+    <div class="filter-bar reveal" role="tablist" aria-label="Filter silver designs by category">
+      {% for cat in categories %}
+        <button
+          type="button"
+          class="filter-pill {% if cat.slug == 'all' %}is-active{% endif %}"
+          data-filter="{{ cat.slug }}"
+        >
+          {{ cat.label }}
+        </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section gallery-grid-section">
+  <div class="container">
+    <div class="gallery-grid" id="galleryGrid">
+      {% for piece in pieces %}
+        <article
+          class="piece-card reveal open-piece-modal"
+          data-category="{{ piece.category }}"
+          data-piece-id="{{ piece.id }}"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect {{ piece.title }}"
+        >
+          <div class="piece-media">
+            {% if piece.image %}
+              <img src="{{ url_for('static', filename='images/' + piece.image) }}" alt="{{ piece.title }}" />
+            {% else %}
+              <div class="art-placeholder art-placeholder-sm" aria-hidden="true">
+                <svg viewBox="0 0 180 180" class="silver-emblem-sm">
+                  <circle cx="90" cy="90" r="54" fill="none" stroke="rgba(214,220,229,0.45)" stroke-width="1" />
+                  <circle cx="90" cy="90" r="34" fill="none" stroke="rgba(242,244,247,0.75)" stroke-width="2" />
+                </svg>
+                <span class="placeholder-caption">{{ piece.category_label }}</span>
+              </div>
+            {% endif %}
+            <span class="piece-inspect-tag">Inspect Piece</span>
+          </div>
+
+          <div class="piece-info">
+            <p class="piece-cat">{{ piece.category_label }}</p>
+            <h2 class="piece-title">{{ piece.title }}</h2>
+            <p class="piece-tagline">{{ piece.tagline }}</p>
+            <span class="piece-link">Open Details &rarr;</span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="gallery-footer-cta reveal">
+      <p>Looking for a custom proportion, texture, or original silver piece?</p>
+      <a href="{{ url_for('home') }}#connect" class="btn btn-primary">Discuss a Personalized Design</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
